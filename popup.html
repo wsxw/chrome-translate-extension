@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>中译英设置</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 360px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #1a1a1a;
+      background: #f7f8fa;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px 20px;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .body {
+      padding: 16px 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 13px;
+      background: #fff;
+      color: #1a1a1a;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 2px rgba(102,126,234,0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+      line-height: 1.5;
+    }
+
+    .hint {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    button {
+      flex: 1;
+      padding: 9px 0;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    button:hover { opacity: 0.85; }
+
+    #saveBtn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    #testBtn {
+      background: #e8f4fd;
+      color: #2b6cb0;
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .status.success {
+      background: #f0fff4;
+      color: #276749;
+      border: 1px solid #9ae6b4;
+      display: block;
+    }
+
+    .status.error {
+      background: #fff5f5;
+      color: #c53030;
+      border: 1px solid #feb2b2;
+      display: block;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 14px 0;
+    }
+
+    .tip-box {
+      background: #fffbeb;
+      border: 1px solid #f6e05e;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #744210;
+      line-height: 1.6;
+    }
+
+    .tip-box strong { color: #92400e; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🌐 中译英快捷翻译</h1>
+    <p>连按 3 下空格键，自动翻译输入框中的中文</p>
+  </div>
+
+  <div class="body">
+    <div class="tip-box">
+      <strong>使用方法：</strong>在任意输入框输入中文后，<strong>快速连按 3 下空格键</strong>，即可自动翻译为英文。
+    </div>
+
+    <hr class="divider" />
+
+    <div class="field">
+      <label>API 地址</label>
+      <input type="text" id="apiUrl" placeholder="https://api.openai.com/v1" />
+      <div class="hint">支持任何 OpenAI 兼容接口，如 DeepSeek、Moonshot 等</div>
+    </div>
+
+    <div class="field">
+      <label>API Key</label>
+      <input type="password" id="apiKey" placeholder="sk-..." />
+    </div>
+
+    <div class="field">
+      <label>模型名称</label>
+      <input type="text" id="model" placeholder="Huihui-Qwen3.5-9B-abliterated-mlx-4bit" />
+      <div class="hint">如 gpt-4o、deepseek-chat、moonshot-v1-8k 等</div>
+    </div>
+
+    <div class="field">
+      <label>系统提示词（可选）</label>
+      <textarea id="systemPrompt" placeholder="You are a professional translator..."></textarea>
+      <div class="hint">留空则使用默认模型 Huihui-Qwen3.5-9B-abliterated-mlx-4bit</div>
+    </div>
+
+    <div class="actions">
+      <button id="testBtn">🔍 测试连接</button>
+      <button id="saveBtn">💾 保存设置</button>
+    </div>
+
+    <div id="status" class="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
